@@ -352,6 +352,14 @@ rc.5 主要优化 DeepSeek 服务端搜索；Cordis Core/Loader/Include 未变�
 升级采用临时 prefix 预装、离线 smoke、备份替换和失败回滚；
 完整 web profile 重启后提供 UI，kit 与插件 README 已更新到 `0.2.2-rc.5`。
 
+### 6.11 已验证的 alpha.4 升级（2026-12-07）
+
+0.2.3-alpha.4 要求 Node.js **24.22.3+**，Cordis 4.2.0-alpha.3 / Loader 1.2.0-alpha.3，
+并把会话拆到 `dsh-session-store` / `session-data`、客户端插件切到 React 19。
+本机用独立 prefix 安装、复制到自包含线上目录、隔离 profile 先启动验证，再替换 profile；
+本地 cordis/loader/native-command 补丁重打并通过 `--check`。
+线上 `web` profile 已提供 UI，Windows 侧 watcher 心跳正常。
+
 ## 七、重启之后，浏览器怎么自己回来
 
 ### 7.1 那一环为什么难

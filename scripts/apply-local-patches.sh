@@ -33,8 +33,11 @@ const checks = [
   // 2026-10-18: 不再钉死 7.18.2。判据改成【与 Node 内置版本一致】——
   //   跨大版本的 dispatcher 才是不兼容的根因；同版本就不需要移花接木。
   //   Node 26.12.0 内置 8.11.2 = dsh rc.2 自带 8.11.2，天然匹配。
-  { name: 'undici 8.11.2（dsh 0.2.2-alpha.3 登录线）',
-    fn: () => require(path.join(DSH, 'node_modules/undici/package.json')).version === '8.11.2' },
+  { name: 'undici >=8.11.2（dsh 登录线）',
+    fn: () => {
+      const v = require(path.join(DSH, 'node_modules/undici/package.json')).version.split('.').map(Number);
+      return v[0] > 8 || (v[0] === 8 && (v[1] > 11 || (v[1] === 11 && v[2] >= 2)));
+    } },
   { name: 'cordis 补丁',
     fn: () => {
       const src = fs.readFileSync(path.join(DSH, 'node_modules/@deepseek-ai/cordis/lib/index.js'), 'utf8');

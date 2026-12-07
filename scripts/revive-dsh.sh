@@ -206,8 +206,8 @@ console.log(bad.length);
 fi
 
 # ── 4 本地定制 ────────────────────────────────────────────────────────────
-# 升级会覆盖 node_modules，两项定制（undici 7.18.2 / cordis 补丁）必须重打。
-step "4/6 检查本地定制（undici 7.18.2 / cordis 补丁）"
+# 升级会覆盖 node_modules，两项定制（undici ≥8.11.2 / cordis 补丁）必须重打。
+step "4/6 检查本地定制（undici ≥8.11.2 / cordis 补丁）"
 if [[ -x "$PATCHER" || -f "$PATCHER" ]]; then
   if bash "$PATCHER" --check >/tmp/revive-patchcheck.txt 2>&1; then
     ok "两项定制都在"
