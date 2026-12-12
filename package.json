@@ -25,6 +25,7 @@
     "bundle",
     "meta-package"
   ],
+  "engines": { "node": ">=18", "dsh": "^0.3.0-rc.1" },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"

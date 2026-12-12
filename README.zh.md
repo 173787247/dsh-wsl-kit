@@ -1,5 +1,7 @@
 # dsh-wsl-kit
 
+> **DSH 0.3.0-rc.1：** 已适配 DeepSeek Harness `0.3.0-rc.1`（`engines.dsh: ^0.3.0-rc.1`）。
+
 **一句话：** Agent 在 WSL 里跑 DeepSeek Harness，聊天在 Windows 浏览器——路径、代理、剪贴板、打开文件都要跨系统时，装这个套件。
 
 本仓是**元仓**（文档 + 安装脚本 + [`cordis.patch.yml`](./cordis.patch.yml)），不含插件运行时代码。各子插件仓库首页为 `README.md`（较新的插件默认中文）；英文见 `README.en.md`，旧链接 `README.zh.md` 会跳到首页。
@@ -94,7 +96,7 @@ pnpm 不允许"以 git 解析的依赖"再出现在"另一个以 git 解析的�
 
 下面是 **2026-09-18** 本机兄弟仓的 `package.json`。[`scripts/check-plugin-versions.sh`](./scripts/check-plugin-versions.sh) 里的地板是下限，不是这份快照。
 
-当天本机 dsh 是 **`0.2.3-alpha.4`**（npm 包，2026-12-05）。需要 Node **24.22.3+**；脚本仍按 dsh **≥0.1.2** 编写。
+当天本机 dsh 是 **`0.3.0-rc.1`**（npm 包，2026-12-05）。需要 Node **24.22.3+**；脚本仍按 dsh **≥0.1.2** 编写。
 
 ### 日常
 
@@ -167,7 +169,7 @@ pnpm 不允许"以 git 解析的依赖"再出现在"另一个以 git 解析的�
 
 | 项 | 现状 |
 |----|------|
-| **dsh** | 针对 **`0.2.3-alpha.4`**（npm 包，2026-12-05）验证。需要 Node **24.22.3+**；完整 `web` profile 在 WSL 插件套件下可启动并提供 UI。0.2.3 线把会话迁到 `dsh-session-store`/`session-data`，客户端插件运行在 React 19，`dsh-tool-office` 改名为 `dsh-tool-document`，并移除 `working_directory` 工具。脚本按 dsh **≥0.1.2** 的 UI 一次性 `?token=`（`:3081`）编写。[dsh-wsl-env](https://github.com/173787247/dsh-wsl-env) 的 `{{cwd}}` 占位符已去掉。 |
+| **dsh** | 针对 **`0.3.0-rc.1`**（npm 包，2026-12-05）验证。需要 Node **24.22.3+**；完整 `web` profile 在 WSL 插件套件下可启动并提供 UI。0.2.3 线把会话迁到 `dsh-session-store`/`session-data`，客户端插件运行在 React 19，`dsh-tool-office` 改名为 `dsh-tool-document`，并移除 `working_directory` 工具。脚本按 dsh **≥0.1.2** 的 UI 一次性 `?token=`（`:3081`）编写。[dsh-wsl-env](https://github.com/173787247/dsh-wsl-env) 的 `{{cwd}}` 占位符已去掉。 |
 | **DeepSeek V4.1 Flash** | 官方 API 模型 id 为 **`deepseek-flash`**。旧名 `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` 暂时会路由到 V4.1 Flash。**本 kit 不写死模型**——在 `~/.dsh/settings.yaml` 的 `llm-deepseek` / 默认模型里改。 |
 | **Agent Teams** | rc.2 由核心支持（具名子代理 + 共享任务板）。旧包 `@deepseek-ai/dsh-experimental-agent-team-profile` 已**退役**：从 profile 依赖与 bundles 里删掉，`agent-team` 配置只留 `maxTasks`，按 Session 开启 Team 模式。开了 Teams 会出现更长的 “Deep diving”；测模型请先用普通新会话。 |
 | **插件** | 快照见上文 [插件版本](#插件版本)（2026-09-16 兄弟仓）。地板见 [`scripts/check-plugin-versions.sh`](./scripts/check-plugin-versions.sh)。日常套件含 [dsh-wsl-fetch](https://github.com/173787247/dsh-wsl-fetch) **≥0.1.1**。 |
@@ -201,7 +203,7 @@ pnpm 不允许"以 git 解析的依赖"再出现在"另一个以 git 解析的�
 
 ## 60 秒上手（推荐：日常套件）
 
-**前提：** WSL 里已能运行 `dsh`（通常 profile = `web`）。建议 `0.2.3-alpha.4` 或同系列更新。
+**前提：** WSL 里已能运行 `dsh`（通常 profile = `web`）。建议 `0.3.0-rc.1` 或同系列更新。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/173787247/dsh-wsl-kit/master/install.sh \
@@ -402,6 +404,14 @@ export NODE_USE_ENV_PROXY=1
 ## Topics
 
 `deepseek-harness` · `dsh-plugin` · `wsl` · `windows` · `github-app`
+
+## 兼容性
+
+| 字段 | 值 |
+|------|----|
+| **插件** | `dsh-wsl-kit` **0.1.0** |
+| **最低 dsh** | ≥ **0.3.0-rc.1** |
+| **最新验证** | **`0.3.0-rc.1`** |
 
 ## 许可
 
