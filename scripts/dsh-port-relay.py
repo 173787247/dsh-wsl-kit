@@ -57,6 +57,11 @@ def pipe(src: socket.socket, dst: socket.socket) -> None:
 def handle(client: socket.socket) -> None:
     try:
         upstream = socket.create_connection(("127.0.0.1", TARGET_PORT[0]), timeout=5)
+        # create_connection leaves the 5s timeout on the socket. Session list
+        # and history reads can take longer than that, and Windows reaches dsh
+        # through this relay, so a leftover timeout drops the conversation list.
+        upstream.settimeout(None)
+        client.settimeout(None)
     except OSError:
         try:
             client.sendall(
