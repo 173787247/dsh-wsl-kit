@@ -1,6 +1,6 @@
 # dsh-wsl-kit
 
-> **DSH 0.4.0-alpha.2:** verified against DeepSeek Harness `0.4.0-alpha.2` (`engines.dsh: ^0.4.0-alpha.2`).
+> **DSH 0.4.0-rc.1:** verified against DeepSeek Harness `0.4.0-rc.1` (`engines.dsh: ^0.4.0-rc.1`).
 
 **One line:** DeepSeek Harness agent in WSL, chat in a Windows browser — install this kit when paths, proxy, clipboard, and “open that file” must cross the OS boundary.
 
@@ -99,7 +99,7 @@ description of the destination, not a second route to it.
 
 Sibling checkout versions on **2026-09-18**. Floors enforced by [`scripts/check-plugin-versions.sh`](./scripts/check-plugin-versions.sh) are the minimum, not this snapshot.
 
-Local dsh line: **`0.4.0-alpha.2`** (release tag, 2026-12-26). Node **24.22.3+ or 26.13.1+** is required; scripts still assume dsh **≥0.4.0-alpha.2**.
+Local dsh line: **`0.4.0-rc.1`** (release tag, 2026-12-26). Node **24.22.3+ or 26.13.1+** is required; scripts still assume dsh **≥0.4.0-rc.1**.
 
 ### Daily
 
@@ -172,16 +172,16 @@ Shared helper [dsh-wsl-common](https://github.com/173787247/dsh-wsl-common) `0.1
 
 | Piece | Status |
 |-------|--------|
-| **dsh** | Verified against **`0.4.0-alpha.2`** (release tag, 2026-12-26). Requires Node **24.22.3+ or 26.13.1+**; the live `web` profile boots with the WSL suite and serves the UI. The 0.4 alpha line adopts Cordis colon service keys and object-only `EventOptions`, adds workspace environment storage v3, and keeps `engines.dsh` compatibility checks; this suite pins every WSL plugin to `^0.4.0-alpha.2`. Kit scripts assume dsh **≥0.4.0-alpha.2** UI launch tokens (`?token=` on `:3081`). The `{{cwd}}` placeholder in [dsh-wsl-env](https://github.com/173787247/dsh-wsl-env) is gone. |
+| **dsh** | Verified against **`0.4.0-rc.1`** (release tag, 2026-12-26). Requires Node **24.22.3+ or 26.13.1+**; the live `web` profile boots with the WSL suite and serves the UI. The 0.4 alpha line adopts Cordis colon service keys and object-only `EventOptions`, adds workspace environment storage v3, and keeps `engines.dsh` compatibility checks; this suite pins every WSL plugin to `^0.4.0-rc.1`. Kit scripts assume dsh **≥0.4.0-rc.1** UI launch tokens (`?token=` on `:3081`). The `{{cwd}}` placeholder in [dsh-wsl-env](https://github.com/173787247/dsh-wsl-env) is gone. |
 | **DeepSeek V4.1 Flash** | Official API model id is **`deepseek-flash`**. Legacy `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` temporarily route to V4.1 Flash. **Not configured by this kit** — set under `llm-deepseek` / default model in `~/.dsh/settings.yaml`. |
 | **Agent Teams** | Core support in rc.2 (named subagents + shared task board). The old `@deepseek-ai/dsh-experimental-agent-team-profile` is **retired**: remove it from profile dependencies and bundles, keep `agent-team` config at `maxTasks` only, and enable Team mode per Session. Expect longer “Deep diving” turns; use a fresh non-Teams session to smoke-test models. |
 | **Plugins** | Snapshot: [Plugin versions](#plugin-versions) (sibling checkouts 2026-09-16). Floor: [`scripts/check-plugin-versions.sh`](./scripts/check-plugin-versions.sh). Daily includes [dsh-wsl-fetch](https://github.com/173787247/dsh-wsl-fetch) **≥0.1.1**. |
 
-### DSH 0.4.0-alpha.2 notes (2026-12-26)
+### DSH 0.4.0-rc.1 notes (2026-12-26)
 
-- **New:** session full-text search (titles, messages, reasoning and tool calls), smoother long-session rendering, and clearer plugin/connector recommendation cards.
-- **Check custom extensions:** context compaction now runs later and writes summaries directly; Cordis `Fiber` adds `signal` / `task()` for cancellation on unload; Forge is split into `status`, `actions`, `code`, `review`, `discussion`, `viewer`; use `agents.create` instead of `AgentLoop.create`; PTC uses `scoped-repl`; the default TypeScript compiler is 7.1. See the upstream upgrade guide.
-- **This suite:** every plugin pins `engines.dsh: ^0.4.0-alpha.2`; the WSL plugins do not use the removed `AgentLoop` / Forge internal APIs. Update plugins together with the core.
+- **New:** session full-text search, auxiliary model configuration for titles/translation/Timeline/Auto review, and multi-folder workspaces.
+- **Check custom extensions:** context compaction and output limits changed; Cordis `Fiber` adds `signal` / `task()`; service keys use `:` (legacy `.` still accepted) and `ctx.on()` / `ctx.once()` accept only `EventOptions` objects; PTC uses `scoped-repl`; use `agents.create` and `AgentFactory.start`. `agentCarrier`, `parentAgentOptionsForDelegation`, `agent/request-error`, the workflow/Ralph tools, subagent structured output and `@deepseek-ai/dsh-agent-tool-presentation` were removed; Forge is split into six services; `MessageSourceMap` augmentation targets `@deepseek-ai/dsh-llm/types`; TypeScript 7.1 and pi-ai 1.11.0 are the defaults. See the upstream upgrade guide.
+- **This suite:** every plugin pins `engines.dsh: ^0.4.0-rc.1`; the WSL plugins do not use the removed APIs. Update plugins together with the core.
 
 ### ⚠️ Breaking changes in dsh 0.2.1-alpha.2 (released 2026-10-09)
 
@@ -245,7 +245,7 @@ Two scripts exist so a broken UI does not need a person at the keyboard:
 
 ### Plugin README policy### Plugin README policy
 
-- **This Compatibility section is the suite matrix.** Each plugin README has a matching **Compatibility** table (EN + ZH): minimum dsh **≥0.4.0-alpha.2**, pointer here for **latest verified**, kit set, and notes that cloud Flash / Agent Teams are not owned by WSL plugins.
+- **This Compatibility section is the suite matrix.** Each plugin README has a matching **Compatibility** table (EN + ZH): minimum dsh **≥0.4.0-rc.1**, pointer here for **latest verified**, kit set, and notes that cloud Flash / Agent Teams are not owned by WSL plugins.
 - When dsh ships a new line (e.g. `0.1.5` GA or `0.1.6`), **update this kit table first**, then refresh plugin “currently …” lines (or re-run the suite doc sync). Do not invent per-plugin “verified” dates without a smoke pass.
 - API-sensitive plugins (`net`, `fetch`, `port`, `expose`, `tray`, `hostsvc`) carry an extra **Scope** paragraph; thinner Daily tools keep the shared table only.
 
@@ -255,7 +255,7 @@ No kit code change is required solely for V4.1 Flash — update model ids in set
 
 ## 60-second start (recommended: Daily set)
 
-**Prereq:** `dsh` works inside WSL (profile usually `web`). Prefer `0.4.0-alpha.2` or newer from the same train.
+**Prereq:** `dsh` works inside WSL (profile usually `web`). Prefer `0.4.0-rc.1` or newer from the same train.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/173787247/dsh-wsl-kit/master/install.sh \
@@ -265,7 +265,7 @@ curl -fsSL https://raw.githubusercontent.com/173787247/dsh-wsl-kit/master/instal
 Then:
 
 1. Restart via [`scripts/restart-dsh-web.sh`](./scripts/restart-dsh-web.sh) (starts dsh on `:3080` **and** the Windows relay on `:3081`)
-2. In Windows open the **URL printed by `restart-dsh-web.sh`** (dsh ≥0.4.0-alpha.2 includes `?token=`; bare `:3081` is 401. Not `:3080`). Token is also written to `/tmp/dsh-ui-url` (WSL).
+2. In Windows open the **URL printed by `restart-dsh-web.sh`** (dsh ≥0.4.0-rc.1 includes `?token=`; bare `:3081` is 401. Not `:3080`). Token is also written to `/tmp/dsh-ui-url` (WSL).
 3. Open a **new** session (old sessions keep the old toolset)
 4. Optionally merge [`cordis.patch.yml`](./cordis.patch.yml) into your profile (a later plugin `config` **replaces** the whole object — restate every key you still need)
 
