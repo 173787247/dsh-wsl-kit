@@ -1,6 +1,6 @@
 # dsh-wsl-kit
 
-> **DSH 0.4.1-alpha.1：** 已适配 DeepSeek Harness `0.4.1-alpha.1`（`engines.dsh: ^0.4.1-alpha.1`）。
+> **DSH 0.4.1-alpha.2：** 已适配 DeepSeek Harness `0.4.1-alpha.2`（`engines.dsh: ^0.4.1-alpha.2`）。
 
 **一句话：** Agent 在 WSL 里跑 DeepSeek Harness，聊天在 Windows 浏览器——路径、代理、剪贴板、打开文件都要跨系统时，装这个套件。
 
@@ -96,7 +96,7 @@ pnpm 不允许"以 git 解析的依赖"再出现在"另一个以 git 解析的�
 
 下面是 **2026-09-18** 本机兄弟仓的 `package.json`。[`scripts/check-plugin-versions.sh`](./scripts/check-plugin-versions.sh) 里的地板是下限，不是这份快照。
 
-当天本机 dsh 是 **`0.4.1-alpha.1`**（release tag，2026-12-29）。需要 Node **24.22.3+ 或 26.13.1+**；脚本仍按 dsh **≥0.4.1-alpha.1** 编写。
+当天本机 dsh 是 **`0.4.1-alpha.2`**（release tag，2027-01-01）。需要 Node **24.22.3+ 或 26.13.1+**；脚本仍按 dsh **≥0.4.1-alpha.2** 编写。
 
 ### 日常
 
@@ -169,16 +169,16 @@ pnpm 不允许"以 git 解析的依赖"再出现在"另一个以 git 解析的�
 
 | 项 | 现状 |
 |----|------|
-| **dsh** | 针对 **`0.4.1-alpha.1`**（release tag，2026-12-29）验证。需要 Node **24.22.3+ 或 26.13.1+**；完整 `web` profile 在 WSL 插件套件下可启动并提供 UI。0.4.1 把会话模式简化为智能体模式，Cordis 迁移到 `ctx.use()`、`FiberError`、生命周期 `id` / `isLive` / `isReady` / `isDisposed` 与 `ctx.agentPresets.select()`；本套件已把所有 WSL 插件钉到 `^0.4.1-alpha.1`。脚本按 dsh **≥0.4.1-alpha.1** 的 UI 一次性 `?token=`（`:3081`）编写。[dsh-wsl-env](https://github.com/173787247/dsh-wsl-env) 的 `{{cwd}}` 占位符已去掉。 |
+| **dsh** | 针对 **`0.4.1-alpha.2`**（release tag，2027-01-01）验证。需要 Node **24.22.3+ 或 26.13.1+**；完整 `web` profile 在 WSL 插件套件下可启动并提供 UI。0.4.1 把会话模式简化为智能体模式，Cordis 迁移到 `ctx.use()`、`FiberError`、生命周期 `id` / `isLive` / `isReady` / `isDisposed` 与 `ctx.agentPresets.select()`；0.4.1-alpha.2 将 `fiber.inject` 变成只读访问器（动态更新依赖需用 `fiber.setInject()`）；本套件已把所有 WSL 插件钉到 `^0.4.1-alpha.2`。脚本按 dsh **≥0.4.1-alpha.2** 的 UI 一次性 `?token=`（`:3081`）编写。[dsh-wsl-env](https://github.com/173787247/dsh-wsl-env) 的 `{{cwd}}` 占位符已去掉。 |
 | **DeepSeek V4.1 Flash** | 官方 API 模型 id 为 **`deepseek-flash`**。旧名 `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` 暂时会路由到 V4.1 Flash。**本 kit 不写死模型**——在 `~/.dsh/settings.yaml` 的 `llm-deepseek` / 默认模型里改。 |
 | **Agent Teams** | rc.2 由核心支持（具名子代理 + 共享任务板）。旧包 `@deepseek-ai/dsh-experimental-agent-team-profile` 已**退役**：从 profile 依赖与 bundles 里删掉，`agent-team` 配置只留 `maxTasks`，按 Session 开启 Team 模式。开了 Teams 会出现更长的 “Deep diving”；测模型请先用普通新会话。 |
 | **插件** | 快照见上文 [插件版本](#插件版本)（2026-09-16 兄弟仓）。地板见 [`scripts/check-plugin-versions.sh`](./scripts/check-plugin-versions.sh)。日常套件含 [dsh-wsl-fetch](https://github.com/173787247/dsh-wsl-fetch) **≥0.1.1**。 |
 
-### DSH 0.4.1-alpha.1 说明（2026-12-29）
+### DSH 0.4.1-alpha.2 说明（2027-01-01）
 
-- **新增：** 自动权限审查模式升级，判断更准、打扰更少；五种会话模式简化为智能体模式，聊天模式与传统模式可在高级设置中单独开关；子智能体支持按提供方选择模型并单独继承父模型。
-- **自定义扩展需要检查：** Cordis 迁移到 `ctx.use()`（取代 `ctx.plugin()`）、生命周期 `id` / `isLive` / `isReady` / `isDisposed`、`FiberError`（取代 `CordisError`），`ctx.serial()` / `ctx.bail()` 与 `fiber.signal` 终止规则调整；`ctx.agentPresets.recompose()` 改为 `ctx.agentPresets.select(agent, id)`；deepseekAccount 的通知与聊天记录导出接口拆分；Bash 与 PowerShell 共用 `@deepseek-ai/dsh-shell-local` 单次命令生命周期；`writeText` / `writeBytes` 需要显式 `FsWriteOptions`，SSH 协议升到 4；pi-ai 与 OAR 运行时升到 1.12.0。详见上游升级指南。
-- **本套件：** 所有插件的 `engines.dsh` 已钉到 `^0.4.1-alpha.1`；WSL 插件未使用被移除的接口。请把插件与核心一起更新。
+- **新增：** 网页搜索支持以文搜图和以图搜图并在结果中展示略缩图；可删除会话并清理关联子代理、侧边对话及定时任务；侧栏文件支持原地编辑与保存（仅 UTF-8）；输入框支持长草稿展开/收起高度过渡与移动端键盘适配；修复 MCP 服务器使用说明超长导致连接失败、Windows 中文输入法替换选区误删文字、归档仍有后台任务会话的确认弹窗布局、Computer Use 在 Windows 激活最小化或其它虚拟桌面窗口失败等问题。
+- **自定义扩展需要检查：** Cordis `fiber.inject` 现在是只读访问器，写入 `fiber.inject = ...` 或原地修改它的插件须改用 `fiber.setInject(next)`；只读访问或静态依赖声明无需修改。上游还新增 `fiber.settle()` / `fiber.snapshot` / `Fiber.then`，`Fiber.await()` 按原始抛出值拒绝并在释放时清除失败，以及插件可在日志写入前拒绝追加的 `session/before-append` 校验事件。详见上游升级指南。
+- **本套件：** 所有插件的 `engines.dsh` 已钉到 `^0.4.1-alpha.2`；WSL 插件没有修改 `fiber.inject`，无需改代码。请把插件与核心一起更新。
 
 ### ⚠️ dsh 0.2.1-alpha.2 的破坏性变更（2026-10-09 发布）
 
@@ -199,7 +199,7 @@ pnpm 不允许"以 git 解析的依赖"再出现在"另一个以 git 解析的�
 
 ### 子插件 README 约定
 
-- **本兼容表是套件矩阵唯一真源。** 各子插件 README（中英）都有对应的 **兼容性** 表：最低 dsh **≥0.4.1-alpha.1**、链回此处看**最新验证**、套件档位，并说明云端 Flash / Agent Teams 不归 WSL 插件管。
+- **本兼容表是套件矩阵唯一真源。** 各子插件 README（中英）都有对应的 **兼容性** 表：最低 dsh **≥0.4.1-alpha.2**、链回此处看**最新验证**、套件档位，并说明云端 Flash / Agent Teams 不归 WSL 插件管。
 - 每当 dsh 发新线（如 `0.1.5` 正式版或 `0.1.6`），**先改本 kit 表**，再刷新各插件「当前 …」行（或跑文档同步）。没有冒烟通过就不要虚构「已验证」日期。
 - API 敏感插件（`net` / `fetch` / `port` / `expose` / `tray` / `hostsvc`）另有 **范围** 段；薄 Daily 工具只保留共用表即可。
 
@@ -209,7 +209,7 @@ pnpm 不允许"以 git 解析的依赖"再出现在"另一个以 git 解析的�
 
 ## 60 秒上手（推荐：日常套件）
 
-**前提：** WSL 里已能运行 `dsh`（通常 profile = `web`）。建议 `0.4.1-alpha.1` 或同系列更新。
+**前提：** WSL 里已能运行 `dsh`（通常 profile = `web`）。建议 `0.4.1-alpha.2` 或同系列更新。
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/173787247/dsh-wsl-kit/master/install.sh \
@@ -219,7 +219,7 @@ curl -fsSL https://raw.githubusercontent.com/173787247/dsh-wsl-kit/master/instal
 然后：
 
 1. 用 [`scripts/restart-dsh-web.sh`](./scripts/restart-dsh-web.sh) 重启（`:3080` dsh + `:3081` Windows 中继）
-2. Windows 浏览器打开 **`restart-dsh-web.sh` 打印的 URL**（dsh ≥0.4.1-alpha.1 带 `?token=`；裸 `:3081` 是 401。不要用 `:3080`）。Token 也写在 WSL `/tmp/dsh-ui-url`。
+2. Windows 浏览器打开 **`restart-dsh-web.sh` 打印的 URL**（dsh ≥0.4.1-alpha.2 带 `?token=`；裸 `:3081` 是 401。不要用 `:3080`）。Token 也写在 WSL `/tmp/dsh-ui-url`。
 3. 开一个**新会话**（旧会话仍是旧工具集）
 4. 可选：把 [`cordis.patch.yml`](./cordis.patch.yml) 合并进 profile（后写的插件 `config` 会**整段替换**，键要写全）
 
@@ -416,8 +416,8 @@ export NODE_USE_ENV_PROXY=1
 | 字段 | 值 |
 |------|----|
 | **插件** | `dsh-wsl-kit` **0.1.0** |
-| **最低 dsh** | ≥ **0.4.1-alpha.1** |
-| **最新验证** | **`0.4.1-alpha.1`** |
+| **最低 dsh** | ≥ **0.4.1-alpha.2** |
+| **最新验证** | **`0.4.1-alpha.2`** |
 
 ## 许可
 
